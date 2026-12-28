@@ -72,16 +72,9 @@
     .duo-svg {
       width: min(250px, 76vw);
       height: auto;
-      margin: 4px auto 12px;
+      margin: 6px auto 20px;
       display: block;
       filter: drop-shadow(0 10px 18px rgba(147, 51, 234, 0.18));
-    }
-
-    .sobre-sub {
-      font-size: 0.92rem;
-      color: #5b3a66;
-      margin-bottom: 20px;
-      font-weight: 600;
     }
 
     .btn-entrar {
@@ -224,12 +217,11 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: max(12px, env(safe-area-inset-bottom));
+      bottom: max(14px, env(safe-area-inset-bottom));
       z-index: 12;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
       padding: 0 14px;
       pointer-events: none;
       opacity: 0;
@@ -248,24 +240,10 @@
       text-shadow: 0 0 30px rgba(255, 46, 99, 0.35);
     }
 
-    .contador-barra {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      font-size: clamp(0.74rem, 2.4vw, 0.9rem);
-      color: rgba(255, 255, 255, 0.88);
-      background: rgba(12, 7, 24, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 5px 14px;
-      border-radius: 999px;
-      backdrop-filter: blur(6px);
-    }
-
     .controles-galaxia {
       position: fixed;
       left: 50%;
-      bottom: max(72px, calc(env(safe-area-inset-bottom) + 60px));
+      bottom: max(62px, calc(env(safe-area-inset-bottom) + 52px));
       transform: translateX(-50%);
       z-index: 15;
       display: flex;
@@ -278,19 +256,19 @@
     .controles-galaxia.visible { opacity: 1; }
 
     .btn-hud {
-      min-height: 34px;
-      padding: 5px 12px;
+      min-height: 36px;
+      padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(18, 10, 34, 0.72);
+      background: rgba(18, 10, 34, 0.75);
       color: #fff;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
     }
 
-    /* ==================== 4. POLAROIDS DISCRETAS (NO TAPAN LA GALAXIA) ==================== */
+    /* ==================== 4. POLAROIDS DISCRETAS ==================== */
     .polaroid-stage {
       position: fixed;
       inset: 0;
@@ -366,7 +344,6 @@
   <!-- ==================== SVG REUTILIZABLES (PUCCA, GARU, KUROMI) ==================== -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <!-- Pucca + Garu -->
       <g id="art-pucca-garu">
         <circle cx="72" cy="86" r="36" fill="#111018" />
         <path d="M44 62 Q72 35 100 62" fill="#111018" />
@@ -389,7 +366,6 @@
         <path d="M110 34 C110 26 122 26 122 35 C122 26 134 26 134 34 C134 43 122 50 122 50 C122 50 110 43 110 34 Z" fill="#e11d48"/>
       </g>
 
-      <!-- Garu solo -->
       <g id="art-garu">
         <circle cx="100" cy="86" r="44" fill="#111018" />
         <circle cx="100" cy="94" r="35" fill="#ffe8dc" />
@@ -400,7 +376,6 @@
         <path d="M66 132 Q100 148 134 132 L128 156 L72 156 Z" fill="#1f1b2e" />
       </g>
 
-      <!-- Pucca sola -->
       <g id="art-pucca">
         <circle cx="58" cy="52" r="22" fill="#0d0914" />
         <circle cx="142" cy="52" r="22" fill="#0d0914" />
@@ -416,7 +391,6 @@
         <path d="M62 126 Q100 146 138 126 L132 152 L68 152 Z" fill="#e11d48"/>
       </g>
 
-      <!-- Kuromi -->
       <g id="art-kuromi">
         <path d="M52 72 Q42 22 72 34 Q86 44 82 66 Z" fill="#181224" />
         <path d="M148 72 Q158 22 128 34 Q114 44 118 66 Z" fill="#181224" />
@@ -440,7 +414,6 @@
       <svg class="duo-svg" viewBox="0 0 220 140" role="img" aria-label="Pucca y Garu">
         <use href="#art-pucca-garu" x="10" y="6" />
       </svg>
-      <p class="sobre-sub">1.47 m · Ingeniería · Pucca, Garu &amp; Kuromi</p>
       <button type="button" id="btn-entrar" class="btn-entrar">
         Entrar a tu universo ✨
       </button>
@@ -461,15 +434,13 @@
   <div id="capa-orbital" class="capa-orbital" aria-hidden="true"></div>
 
   <div class="controles-galaxia" id="controles-galaxia">
-    <button type="button" id="btn-polaroid-ya" class="btn-hud">Nota rápida</button>
-    <button type="button" id="btn-toggle-polaroids" class="btn-hud">Pausar notas</button>
-    <button type="button" id="btn-pulso-galaxia" class="btn-hud">Explosión ✨</button>
+    <button type="button" id="btn-toggle-polaroids" class="btn-hud">Ocultar notas</button>
+    <button type="button" id="btn-pulso-galaxia" class="btn-hud">Explosión 💥</button>
     <button type="button" id="btn-repetir" class="btn-hud">Repetir</button>
   </div>
 
   <footer class="hud-inferior" id="hud-inferior">
     <div class="titulo-galaxia">¡Feliz Cumpleaños, Enana Loca!</div>
-    <div class="contador-barra" id="contador-barra">Cargando…</div>
   </footer>
 
   <!-- ==================== 4. POLAROIDS DISCRETAS ==================== -->
@@ -488,7 +459,6 @@
 
   <script>
     (() => {
-      // ==================== MENSAJES BONITOS (EDÍTALOS A TU GUSTO) ====================
       const POLAROIDS = [
         {
           art: "#art-pucca-garu",
@@ -497,13 +467,13 @@
         },
         {
           art: "#art-pucca",
-          titulo: "1.47 m de pura actitud",
-          frase: "Pequeña de estatura, pero con un carácter y una luz que llenan todo."
+          titulo: "Pequeña pero con un corazón enorme",
+          frase: "Tu carácter y tu luz llenan cualquier lugar al que llegas."
         },
         {
           art: "#art-garu",
-          titulo: "Orgullo de ingeniería",
-          frase: "Admiro muchísimo tu cabeza, tu disciplina y lo lejos que vas a llegar."
+          titulo: "Mi persona favorita",
+          frase: "Admiro muchísimo tu cabeza, tu fuerza y lo lejos que vas a llegar."
         },
         {
           art: "#art-kuromi",
@@ -514,15 +484,12 @@
 
       const PALABRAS_ORBITA = [
         "FELIZ 18 🎂",
-        "1.47 m ✨",
-        "INGENIERÍA ⚡",
+        "PEQUEÑA PERO CON UN CORAZÓN ENORME ✨",
+        "MI PERSONA FAVORITA ⚡",
         "MI ENANA LOCA 🌟",
         "SIEMPRE CONTIGO 🛡️"
       ];
 
-      const FECHA_OBJETIVO = new Date("2026-12-28T00:00:00-05:00");
-
-      // ==================== TRANSICIÓN DE PANTALLAS ====================
       const entrada = document.getElementById("pantalla-entrada");
       const estrella = document.getElementById("pantalla-estrella");
       const capaOrbital = document.getElementById("capa-orbital");
@@ -530,7 +497,7 @@
       const controlesHud = document.getElementById("controles-galaxia");
 
       let galaxiaActiva = false;
-      let polaroidsPausadas = false;
+      let polaroidsOcultas = false;
       let polaroidTimer = null;
       let polaroidIdx = 0;
 
@@ -543,7 +510,7 @@
         if (galaxiaActiva) return;
         galaxiaActiva = true;
         estrella.classList.add("estallando");
-        pulsoExpansion = 1.65;
+        dispararExplosionReal();
 
         setTimeout(() => {
           estrella.classList.remove("activa", "estallando");
@@ -551,7 +518,7 @@
           controlesHud.classList.add("visible");
           etiquetas.forEach((e) => (e.el.style.opacity = "0.92"));
           personajesOrbita.forEach((p) => (p.el.style.opacity = "0.96"));
-          if (!polaroidsPausadas) iniciarCicloPolaroids();
+          if (!polaroidsOcultas) iniciarCicloPolaroids();
         }, 650);
       }
 
@@ -559,6 +526,9 @@
 
       document.getElementById("btn-repetir").addEventListener("click", () => {
         clearTimeout(polaroidTimer);
+        polaroidIdx = 0;
+        polaroidsOcultas = false;
+        btnTogglePolaroids.textContent = "Ocultar notas";
         polaroidCard.classList.remove("mostrar", "salir");
         hudInferior.classList.remove("visible");
         controlesHud.classList.remove("visible");
@@ -568,7 +538,7 @@
         entrada.classList.remove("oculta");
       });
 
-      // ==================== POLAROIDS (CORTAS Y SIN TAPAR) ====================
+      // ==================== POLAROIDS (4s CADA UNA) ====================
       const polaroidCard = document.getElementById("polaroid-card");
       const polaroidUse = document.querySelector("#polaroid-svg use");
       const polaroidTitulo = document.getElementById("polaroid-titulo");
@@ -576,7 +546,7 @@
       const btnTogglePolaroids = document.getElementById("btn-toggle-polaroids");
 
       function mostrarSiguientePolaroid() {
-        if (!galaxiaActiva || polaroidsPausadas) return;
+        if (!galaxiaActiva || polaroidsOcultas) return;
         const item = POLAROIDS[polaroidIdx % POLAROIDS.length];
         polaroidUse.setAttribute("href", item.art);
         polaroidTitulo.textContent = item.titulo;
@@ -591,52 +561,29 @@
           polaroidCard.classList.remove("mostrar");
           polaroidCard.classList.add("salir");
           polaroidIdx += 1;
-          polaroidTimer = setTimeout(mostrarSiguientePolaroid, 5200);
-        }, 2400);
+          polaroidTimer = setTimeout(mostrarSiguientePolaroid, 2400);
+        }, 4000);
       }
 
       function iniciarCicloPolaroids() {
         clearTimeout(polaroidTimer);
-        polaroidTimer = setTimeout(mostrarSiguientePolaroid, 1800);
+        polaroidTimer = setTimeout(mostrarSiguientePolaroid, 1400);
       }
 
-      document.getElementById("btn-polaroid-ya").addEventListener("click", () => {
-        if (!galaxiaActiva) return;
-        polaroidsPausadas = false;
-        btnTogglePolaroids.textContent = "Pausar notas";
-        polaroidIdx += 1;
-        mostrarSiguientePolaroid();
-      });
-
       btnTogglePolaroids.addEventListener("click", () => {
-        polaroidsPausadas = !polaroidsPausadas;
-        if (polaroidsPausadas) {
+        polaroidsOcultas = !polaroidsOcultas;
+        if (polaroidsOcultas) {
           clearTimeout(polaroidTimer);
           polaroidCard.classList.remove("mostrar");
           polaroidCard.classList.add("salir");
           btnTogglePolaroids.textContent = "Ver notas";
         } else {
-          btnTogglePolaroids.textContent = "Pausar notas";
+          btnTogglePolaroids.textContent = "Ocultar notas";
           mostrarSiguientePolaroid();
         }
       });
 
-      // ==================== CONTADOR ====================
-      const contadorEl = document.getElementById("contador-barra");
-      function actualizarContador() {
-        const diff = Math.abs(Date.now() - FECHA_OBJETIVO.getTime());
-        const s = Math.floor(diff / 1000);
-        const d = Math.floor(s / 86400);
-        const h = Math.floor((s % 86400) / 3600);
-        const m = Math.floor((s % 3600) / 60);
-        const seg = s % 60;
-        const p = (n) => String(n).padStart(2, "0");
-        contadorEl.textContent = `Tiempo: ${d}d · ${p(h)}h · ${p(m)}m · ${p(seg)}s · Rojo → Morado`;
-      }
-      actualizarContador();
-      setInterval(actualizarContador, 1000);
-
-      // ==================== GALAXIA 3D + PERSONAJES EN ÓRBITA ====================
+      // ==================== GALAXIA 3D + EXPLOSIÓN REAL ====================
       const canvas = document.getElementById("canvas-galaxia");
       const ctx = canvas.getContext("2d");
 
@@ -701,7 +648,6 @@
         };
       });
 
-      // Pucca, Garu y Kuromi rotando en órbita 3D alrededor de la galaxia
       const CONFIG_PERSONAJES = [
         { href: "#art-pucca", ang: 0, radio: 225, yOff: -12, speed: 1.0 },
         { href: "#art-garu", ang: (Math.PI * 2) / 3, radio: 225, yOff: 8, speed: 1.0 },
@@ -721,10 +667,41 @@
 
       let rotY = 0;
       let tiltX = 0.52;
-      let velRot = 0.0045;
+      const velRot = 0.0045;
       let pulsoExpansion = 0;
+      let shakeMag = 0;
       let pointerDown = false;
       let lastX = 0, lastY = 0;
+
+      const ondasChoque = [];
+      const chispasExplosion = [];
+      const coloresExplosion = ["#ff2e63", "#fde047", "#a855f7", "#ff85a1", "#e9d5ff", "#ffffff"];
+
+      function dispararExplosionReal() {
+        const cx = W * 0.5;
+        const cy = H * 0.5;
+        pulsoExpansion = 2.4;
+        shakeMag = 14;
+
+        ondasChoque.push({ r: 10, maxR: Math.max(W, H) * 0.72, alpha: 1, color: "#ff2e63" });
+        ondasChoque.push({ r: 4, maxR: Math.max(W, H) * 0.54, alpha: 0.9, color: "#e9d5ff" });
+
+        for (let i = 0; i < 160; i++) {
+          const ang = (Math.PI * 2 * i) / 160 + (Math.random() - 0.5) * 0.14;
+          const spd = 4.5 + Math.random() * 11.5;
+          chispasExplosion.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            size: 2.2 + Math.random() * 4.5,
+            vida: 1,
+            decay: 0.015 + Math.random() * 0.016,
+            color: coloresExplosion[i % coloresExplosion.length],
+            estrella: i % 4 === 0
+          });
+        }
+      }
 
       canvas.addEventListener("pointerdown", (e) => {
         pointerDown = true;
@@ -742,17 +719,22 @@
       });
       window.addEventListener("pointerup", () => { pointerDown = false; });
 
-      document.getElementById("btn-pulso-galaxia").addEventListener("click", () => {
-        pulsoExpansion = 1.45;
-      });
+      document.getElementById("btn-pulso-galaxia").addEventListener("click", dispararExplosionReal);
 
       let time = 0;
       function render() {
         time += 0.016;
         if (!pointerDown) rotY += velRot;
-        pulsoExpansion *= 0.94;
+        pulsoExpansion *= 0.93;
+        shakeMag *= 0.86;
 
         ctx.clearRect(0, 0, W, H);
+
+        const shakeX = (Math.random() - 0.5) * shakeMag;
+        const shakeY = (Math.random() - 0.5) * shakeMag;
+
+        ctx.save();
+        ctx.translate(shakeX, shakeY);
 
         for (const s of stars) {
           s.a += Math.sin(time * 2 + s.x * 30) * s.tw * 0.1;
@@ -770,7 +752,7 @@
 
         for (const p of galaxiaPts) {
           const ang = p.angBase + rotY * (0.7 + p.speed * 180) + p.spread;
-          const rad = p.radio * escala * (1 + pulsoExpansion * 0.12 * p.t);
+          const rad = p.radio * escala * (1 + pulsoExpansion * 0.14 * p.t);
           const x3 = Math.cos(ang) * rad;
           const z3 = Math.sin(ang) * rad;
           const yRot = z3 * sinT;
@@ -790,7 +772,7 @@
           ctx.fill();
         }
 
-        const latido = 1 + Math.sin(time * 3.4) * 0.08 + pulsoExpansion * 0.18;
+        const latido = 1 + Math.sin(time * 3.4) * 0.08 + pulsoExpansion * 0.24;
         const rotH = Math.sin(time * 0.7) * 0.35;
         const cosH = Math.cos(rotH);
         const sinH = Math.sin(rotH);
@@ -808,6 +790,42 @@
           ctx.arc(sx, sy, c.r * persp, 0, Math.PI * 2);
           ctx.fill();
         }
+
+        // Ondas expansivas de la explosión
+        for (let i = ondasChoque.length - 1; i >= 0; i--) {
+          const o = ondasChoque[i];
+          o.r += (o.maxR - o.r) * 0.09 + 6;
+          o.alpha *= 0.92;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, o.alpha);
+          ctx.strokeStyle = o.color;
+          ctx.lineWidth = 4 * o.alpha + 1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, o.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+          if (o.alpha < 0.03) ondasChoque.splice(i, 1);
+        }
+
+        // Chispas y estrellas de la explosión
+        for (let i = chispasExplosion.length - 1; i >= 0; i--) {
+          const sp = chispasExplosion[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vx *= 0.96;
+          sp.vy *= 0.96;
+          sp.vida -= sp.decay;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, sp.vida);
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size * sp.vida + 0.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          if (sp.vida <= 0) chispasExplosion.splice(i, 1);
+        }
+
+        ctx.restore();
 
         if (galaxiaActiva) {
           for (const item of etiquetas) {
