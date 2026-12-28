@@ -3,15 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>¡Feliz Cumpleaños!</title>
+  <title>Para ti — ¡Feliz Cumpleaños!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="tarjeta">
-    <h1>¡Feliz cumpleaños!</h1>
-    <p id="mensaje" class="oculto">Que tengas un año increíble.</p>
-    <button id="btn-abrir" type="button">Abrir sorpresa</button>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="escena">
+    <section class="tarjeta" id="tarjeta">
+      <p class="etiqueta">Una pequeña sorpresa</p>
+      <h1>¡Feliz cumpleaños, <span id="nombre">amor</span>!</h1>
+      <p class="subtitulo">
+        Armé este rincón solo para recordarte lo importante que eres.
+      </p>
+
+      <button id="btn-sorpresa" class="btn-principal" type="button">
+        Abrir mi regalo
+      </button>
+
+      <div id="sorpresa" class="sorpresa" hidden>
+        <div class="divisor"></div>
+        <p class="carta" id="texto-carta"></p>
+
+        <div class="razones">
+          <div class="razon">
+            <strong>01</strong>
+            <span>Tu risa cambia por completo cualquier día pesado.</span>
+          </div>
+          <div class="razon">
+            <strong>02</strong>
+            <span>La forma en que haces que todo se sienta más fácil.</span>
+          </div>
+          <div class="razon">
+            <strong>03</strong>
+            <span>Todo lo que todavía nos falta vivir este año.</span>
+          </div>
+        </div>
+
+        <button id="btn-confeti" class="btn-secundario" type="button">
+          Lanzar otro confeti
+        </button>
+      </div>
+    </section>
   </main>
+
   <script src="script.js"></script>
 </body>
 </html>
