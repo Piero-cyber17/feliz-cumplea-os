@@ -2,54 +2,856 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Para ti — ¡Feliz Cumpleaños!</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>¡Feliz 18! — Galaxia Pucca, Garu &amp; Kuromi</title>
+  <style>
+    :root {
+      --rojo: #ff2e63;
+      --rosa: #ff85a1;
+      --morado: #a855f7;
+      --lila: #e9d5ff;
+      --oro: #fde047;
+      --negro: #05030a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--negro);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #fff;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* ==================== 1. TARJETA DE ENTRADA ==================== */
+    #pantalla-entrada {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 46, 99, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.4), transparent 50%),
+        #090512;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    #pantalla-entrada.oculta {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .sobre-card {
+      position: relative;
+      width: min(410px, 94vw);
+      padding: 32px 24px 28px;
+      border-radius: 28px;
+      background: linear-gradient(170deg, #fff9fc, #f8e8ff);
+      color: #24102b;
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75), 0 0 0 2px rgba(255, 255, 255, 0.55);
+    }
+
+    .sobre-titulo {
+      font-size: clamp(1.55rem, 5.5vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #e11d48, #9333ea);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .duo-svg {
+      width: min(250px, 76vw);
+      height: auto;
+      margin: 4px auto 12px;
+      display: block;
+      filter: drop-shadow(0 10px 18px rgba(147, 51, 234, 0.18));
+    }
+
+    .sobre-sub {
+      font-size: 0.92rem;
+      color: #5b3a66;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .btn-entrar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 28px;
+      border: 0;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #ff2e63, #9333ea);
+      box-shadow: 0 12px 28px rgba(225, 29, 72, 0.35);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.2s ease;
+    }
+    .btn-entrar:active { transform: scale(0.95); }
+
+    /* ==================== 2. ESTRELLA / NÚCLEO ==================== */
+    #pantalla-estrella {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 50%, #1d0924 0%, #05030a 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+    #pantalla-estrella.activa {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #pantalla-estrella.estallando {
+      opacity: 0;
+      transform: scale(1.45);
+      pointer-events: none;
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .frase-estrella {
+      max-width: 520px;
+      text-align: center;
+      font-size: clamp(1.08rem, 3.6vw, 1.45rem);
+      line-height: 1.55;
+      color: #fce7f3;
+      text-shadow: 0 0 24px rgba(255, 46, 99, 0.45);
+    }
+
+    .btn-estrella {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: 0;
+      background: radial-gradient(circle at 38% 35%, #ffffff 0%, #ff85a1 28%, #ff2e63 58%, rgba(168, 85, 247, 0.15) 78%, transparent 100%);
+      box-shadow: 0 0 45px #ff2e63, 0 0 95px rgba(168, 85, 247, 0.65);
+      cursor: pointer;
+      touch-action: manipulation;
+      animation: latirEstrella 2.1s ease-in-out infinite;
+    }
+    .btn-estrella::after {
+      content: "";
+      position: absolute;
+      inset: -16px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      animation: ondaEstrella 2.1s ease-out infinite;
+    }
+    @keyframes latirEstrella {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    @keyframes ondaEstrella {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    .pista-estrella {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* ==================== 3. GALAXIA 3D ==================== */
+    #canvas-galaxia {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      touch-action: none;
+      cursor: grab;
+    }
+    #canvas-galaxia:active { cursor: grabbing; }
+
+    .capa-orbital {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .etiqueta-flotante {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-size: clamp(0.72rem, 2.2vw, 0.95rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #fff;
+      text-shadow: 0 0 14px rgba(255, 46, 99, 0.9), 0 0 26px rgba(168, 85, 247, 0.85);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .personaje-orbita {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: clamp(54px, 12vw, 84px);
+      height: auto;
+      opacity: 0;
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 12px rgba(255, 46, 99, 0.45));
+      transition: opacity 0.6s ease;
+      will-change: left, top, transform, opacity;
+    }
+
+    .hud-inferior {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 0 14px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .hud-inferior.visible { opacity: 1; }
+
+    .titulo-galaxia {
+      font-size: clamp(1.35rem, 4.8vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #ff85a1, #fde047, #e9d5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px rgba(255, 46, 99, 0.35);
+    }
+
+    .contador-barra {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: clamp(0.74rem, 2.4vw, 0.9rem);
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(12, 7, 24, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .controles-galaxia {
+      position: fixed;
+      left: 50%;
+      bottom: max(72px, calc(env(safe-area-inset-bottom) + 60px));
+      transform: translateX(-50%);
+      z-index: 15;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .controles-galaxia.visible { opacity: 1; }
+
+    .btn-hud {
+      min-height: 34px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(18, 10, 34, 0.72);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* ==================== 4. POLAROIDS DISCRETAS (NO TAPAN LA GALAXIA) ==================== */
+    .polaroid-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      padding: 14px;
+    }
+
+    .polaroid-card {
+      position: absolute;
+      left: 50%;
+      top: clamp(14px, 4.5vh, 34px);
+      width: min(230px, 64vw);
+      padding: 8px 8px 10px;
+      border-radius: 8px;
+      background: rgba(255, 253, 249, 0.94);
+      color: #1d1024;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72), 0 0 24px rgba(168, 85, 247, 0.28);
+      opacity: 0;
+      transform: translate(-50%, -28px) scale(0.84) rotate(-4deg);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .polaroid-card.mostrar {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1) rotate(-2deg);
+    }
+    .polaroid-card.salir {
+      opacity: 0;
+      transform: translate(-50%, -32px) scale(0.88) rotate(4deg);
+    }
+
+    .pin {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff85a1, #e11d48 65%, #7f1d1d);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .polaroid-arte {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 5px;
+      background: linear-gradient(155deg, #ffe4ec, #f3e8ff);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .polaroid-arte svg { width: 72%; height: 92%; }
+
+    .polaroid-titulo {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-align: center;
+      color: #be123c;
+    }
+    .polaroid-frase {
+      margin-top: 2px;
+      font-size: 0.72rem;
+      line-height: 1.3;
+      text-align: center;
+      color: #4c2a59;
+    }
+  </style>
 </head>
 <body>
-  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-  <main class="escena">
-    <section class="tarjeta" id="tarjeta">
-      <p class="etiqueta">Una pequeña sorpresa</p>
-      <h1>¡Feliz cumpleaños, <span id="nombre">amor</span>!</h1>
-      <p class="subtitulo">
-        Armé este rincón solo para recordarte lo importante que eres.
-      </p>
+  <!-- ==================== SVG REUTILIZABLES (PUCCA, GARU, KUROMI) ==================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Pucca + Garu -->
+      <g id="art-pucca-garu">
+        <circle cx="72" cy="86" r="36" fill="#111018" />
+        <path d="M44 62 Q72 35 100 62" fill="#111018" />
+        <circle cx="72" cy="92" r="28" fill="#ffe8dc" />
+        <path d="M48 76 Q72 52 96 76 L96 62 Q72 42 48 62 Z" fill="#111018" />
+        <path d="M56 89 L66 93 L56 97" stroke="#111018" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M88 89 L78 93 L88 97" stroke="#111018" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M68 104 Q72 108 76 104" stroke="#111018" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="122" cy="54" r="19" fill="#111018" />
+        <circle cx="174" cy="54" r="19" fill="#111018" />
+        <circle cx="122" cy="54" r="8" fill="#e11d48" />
+        <circle cx="174" cy="54" r="8" fill="#e11d48" />
+        <circle cx="148" cy="90" r="31" fill="#ffe8dc" />
+        <path d="M118 82 Q148 56 178 82 L178 66 Q148 44 118 66 Z" fill="#111018" />
+        <path d="M132 92 Q137 86 142 92" stroke="#111018" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M154 92 Q159 86 164 92" stroke="#111018" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="131" cy="100" r="4.5" fill="#fb7185" opacity="0.65"/>
+        <circle cx="165" cy="100" r="4.5" fill="#fb7185" opacity="0.65"/>
+        <path d="M142 103 Q148 111 154 103 Z" fill="#e11d48"/>
+        <path d="M110 34 C110 26 122 26 122 35 C122 26 134 26 134 34 C134 43 122 50 122 50 C122 50 110 43 110 34 Z" fill="#e11d48"/>
+      </g>
 
-      <button id="btn-sorpresa" class="btn-principal" type="button">
-        Abrir mi regalo
+      <!-- Garu solo -->
+      <g id="art-garu">
+        <circle cx="100" cy="86" r="44" fill="#111018" />
+        <circle cx="100" cy="94" r="35" fill="#ffe8dc" />
+        <path d="M64 74 Q100 44 136 74 L136 56 Q100 32 64 56 Z" fill="#111018" />
+        <path d="M72 90 L86 95 L72 100" stroke="#111018" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M128 90 L114 95 L128 100" stroke="#111018" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M93 110 Q100 116 107 110" stroke="#111018" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M66 132 Q100 148 134 132 L128 156 L72 156 Z" fill="#1f1b2e" />
+      </g>
+
+      <!-- Pucca sola -->
+      <g id="art-pucca">
+        <circle cx="58" cy="52" r="22" fill="#0d0914" />
+        <circle cx="142" cy="52" r="22" fill="#0d0914" />
+        <circle cx="58" cy="52" r="9" fill="#e11d48" />
+        <circle cx="142" cy="52" r="9" fill="#e11d48" />
+        <circle cx="100" cy="88" r="38" fill="#ffe8dc" />
+        <path d="M62 80 Q100 46 138 80 L138 60 Q100 32 62 60 Z" fill="#0d0914" />
+        <path d="M77 90 Q83 82 89 90" stroke="#0d0914" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M111 90 Q117 82 123 90" stroke="#0d0914" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <circle cx="76" cy="101" r="6" fill="#fb7185" opacity="0.65"/>
+        <circle cx="124" cy="101" r="6" fill="#fb7185" opacity="0.65"/>
+        <path d="M92 104 Q100 115 108 104 Z" fill="#e11d48"/>
+        <path d="M62 126 Q100 146 138 126 L132 152 L68 152 Z" fill="#e11d48"/>
+      </g>
+
+      <!-- Kuromi -->
+      <g id="art-kuromi">
+        <path d="M52 72 Q42 22 72 34 Q86 44 82 66 Z" fill="#181224" />
+        <path d="M148 72 Q158 22 128 34 Q114 44 118 66 Z" fill="#181224" />
+        <ellipse cx="100" cy="94" rx="44" ry="36" fill="#181224" />
+        <ellipse cx="100" cy="98" rx="34" ry="26" fill="#fff5fa" />
+        <circle cx="100" cy="72" r="9" fill="#f472b6" />
+        <circle cx="97" cy="71" r="2" fill="#181224" />
+        <circle cx="103" cy="71" r="2" fill="#181224" />
+        <ellipse cx="84" cy="98" rx="4.5" ry="6.5" fill="#181224" />
+        <ellipse cx="116" cy="98" rx="4.5" ry="6.5" fill="#181224" />
+        <path d="M89 109 Q100 117 111 109" stroke="#181224" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M66 128 Q100 150 134 128 L128 154 L72 154 Z" fill="#9333ea" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ==================== 1. ENTRADA ==================== -->
+  <section id="pantalla-entrada" aria-label="Tarjeta de bienvenida">
+    <div class="sobre-card">
+      <h1 class="sobre-titulo">Una Galaxia para tus 18</h1>
+      <svg class="duo-svg" viewBox="0 0 220 140" role="img" aria-label="Pucca y Garu">
+        <use href="#art-pucca-garu" x="10" y="6" />
+      </svg>
+      <p class="sobre-sub">1.47 m · Ingeniería · Pucca, Garu &amp; Kuromi</p>
+      <button type="button" id="btn-entrar" class="btn-entrar">
+        Entrar a tu universo ✨
       </button>
+    </div>
+  </section>
 
-      <div id="sorpresa" class="sorpresa" hidden>
-        <div class="divisor"></div>
-        <p class="carta" id="texto-carta"></p>
+  <!-- ==================== 2. ESTRELLA ==================== -->
+  <section id="pantalla-estrella" aria-label="Estrella interactiva">
+    <p class="frase-estrella">
+      "Hay detalles que nadie olvida… como tu carácter, tu mente brillante y ese lunar en tu ojito."
+    </p>
+    <button type="button" id="btn-estrella" class="btn-estrella" aria-label="Tocar la estrella para encender la galaxia"></button>
+    <p class="pista-estrella">Toca la estrella para encender la galaxia</p>
+  </section>
 
-        <div class="razones">
-          <div class="razon">
-            <strong>01</strong>
-            <span>Tu risa cambia por completo cualquier día pesado.</span>
-          </div>
-          <div class="razon">
-            <strong>02</strong>
-            <span>La forma en que haces que todo se sienta más fácil.</span>
-          </div>
-          <div class="razon">
-            <strong>03</strong>
-            <span>Todo lo que todavía nos falta vivir este año.</span>
-          </div>
-        </div>
+  <!-- ==================== 3. GALAXIA 3D ==================== -->
+  <canvas id="canvas-galaxia"></canvas>
+  <div id="capa-orbital" class="capa-orbital" aria-hidden="true"></div>
 
-        <button id="btn-confeti" class="btn-secundario" type="button">
-          Lanzar otro confeti
-        </button>
+  <div class="controles-galaxia" id="controles-galaxia">
+    <button type="button" id="btn-polaroid-ya" class="btn-hud">Nota rápida</button>
+    <button type="button" id="btn-toggle-polaroids" class="btn-hud">Pausar notas</button>
+    <button type="button" id="btn-pulso-galaxia" class="btn-hud">Explosión ✨</button>
+    <button type="button" id="btn-repetir" class="btn-hud">Repetir</button>
+  </div>
+
+  <footer class="hud-inferior" id="hud-inferior">
+    <div class="titulo-galaxia">¡Feliz Cumpleaños, Enana Loca!</div>
+    <div class="contador-barra" id="contador-barra">Cargando…</div>
+  </footer>
+
+  <!-- ==================== 4. POLAROIDS DISCRETAS ==================== -->
+  <div class="polaroid-stage" aria-live="polite">
+    <figure class="polaroid-card" id="polaroid-card">
+      <span class="pin" aria-hidden="true"></span>
+      <div class="polaroid-arte">
+        <svg id="polaroid-svg" viewBox="0 0 200 165">
+          <use href="#art-pucca-garu" />
+        </svg>
       </div>
-    </section>
-  </main>
+      <figcaption class="polaroid-titulo" id="polaroid-titulo"></figcaption>
+      <p class="polaroid-frase" id="polaroid-frase"></p>
+    </figure>
+  </div>
 
-  <script src="script.js"></script>
+  <script>
+    (() => {
+      // ==================== MENSAJES BONITOS (EDÍTALOS A TU GUSTO) ====================
+      const POLAROIDS = [
+        {
+          art: "#art-pucca-garu",
+          titulo: "¡Feliz 18, mi enana loca!",
+          frase: "Que este año te traiga éxitos enormes y mil motivos para reír."
+        },
+        {
+          art: "#art-pucca",
+          titulo: "1.47 m de pura actitud",
+          frase: "Pequeña de estatura, pero con un carácter y una luz que llenan todo."
+        },
+        {
+          art: "#art-garu",
+          titulo: "Orgullo de ingeniería",
+          frase: "Admiro muchísimo tu cabeza, tu disciplina y lo lejos que vas a llegar."
+        },
+        {
+          art: "#art-kuromi",
+          titulo: "Ese lunar en tu ojito",
+          frase: "Un detalle único en tu mirada. Pase lo que pase, siempre te cuidaré."
+        }
+      ];
+
+      const PALABRAS_ORBITA = [
+        "FELIZ 18 🎂",
+        "1.47 m ✨",
+        "INGENIERÍA ⚡",
+        "MI ENANA LOCA 🌟",
+        "SIEMPRE CONTIGO 🛡️"
+      ];
+
+      const FECHA_OBJETIVO = new Date("2026-12-28T00:00:00-05:00");
+
+      // ==================== TRANSICIÓN DE PANTALLAS ====================
+      const entrada = document.getElementById("pantalla-entrada");
+      const estrella = document.getElementById("pantalla-estrella");
+      const capaOrbital = document.getElementById("capa-orbital");
+      const hudInferior = document.getElementById("hud-inferior");
+      const controlesHud = document.getElementById("controles-galaxia");
+
+      let galaxiaActiva = false;
+      let polaroidsPausadas = false;
+      let polaroidTimer = null;
+      let polaroidIdx = 0;
+
+      document.getElementById("btn-entrar").addEventListener("click", () => {
+        entrada.classList.add("oculta");
+        setTimeout(() => estrella.classList.add("activa"), 380);
+      });
+
+      function encenderGalaxia() {
+        if (galaxiaActiva) return;
+        galaxiaActiva = true;
+        estrella.classList.add("estallando");
+        pulsoExpansion = 1.65;
+
+        setTimeout(() => {
+          estrella.classList.remove("activa", "estallando");
+          hudInferior.classList.add("visible");
+          controlesHud.classList.add("visible");
+          etiquetas.forEach((e) => (e.el.style.opacity = "0.92"));
+          personajesOrbita.forEach((p) => (p.el.style.opacity = "0.96"));
+          if (!polaroidsPausadas) iniciarCicloPolaroids();
+        }, 650);
+      }
+
+      document.getElementById("btn-estrella").addEventListener("click", encenderGalaxia);
+
+      document.getElementById("btn-repetir").addEventListener("click", () => {
+        clearTimeout(polaroidTimer);
+        polaroidCard.classList.remove("mostrar", "salir");
+        hudInferior.classList.remove("visible");
+        controlesHud.classList.remove("visible");
+        etiquetas.forEach((e) => (e.el.style.opacity = "0"));
+        personajesOrbita.forEach((p) => (p.el.style.opacity = "0"));
+        galaxiaActiva = false;
+        entrada.classList.remove("oculta");
+      });
+
+      // ==================== POLAROIDS (CORTAS Y SIN TAPAR) ====================
+      const polaroidCard = document.getElementById("polaroid-card");
+      const polaroidUse = document.querySelector("#polaroid-svg use");
+      const polaroidTitulo = document.getElementById("polaroid-titulo");
+      const polaroidFrase = document.getElementById("polaroid-frase");
+      const btnTogglePolaroids = document.getElementById("btn-toggle-polaroids");
+
+      function mostrarSiguientePolaroid() {
+        if (!galaxiaActiva || polaroidsPausadas) return;
+        const item = POLAROIDS[polaroidIdx % POLAROIDS.length];
+        polaroidUse.setAttribute("href", item.art);
+        polaroidTitulo.textContent = item.titulo;
+        polaroidFrase.textContent = item.frase;
+
+        polaroidCard.classList.remove("salir");
+        void polaroidCard.offsetWidth;
+        polaroidCard.classList.add("mostrar");
+
+        clearTimeout(polaroidTimer);
+        polaroidTimer = setTimeout(() => {
+          polaroidCard.classList.remove("mostrar");
+          polaroidCard.classList.add("salir");
+          polaroidIdx += 1;
+          polaroidTimer = setTimeout(mostrarSiguientePolaroid, 5200);
+        }, 2400);
+      }
+
+      function iniciarCicloPolaroids() {
+        clearTimeout(polaroidTimer);
+        polaroidTimer = setTimeout(mostrarSiguientePolaroid, 1800);
+      }
+
+      document.getElementById("btn-polaroid-ya").addEventListener("click", () => {
+        if (!galaxiaActiva) return;
+        polaroidsPausadas = false;
+        btnTogglePolaroids.textContent = "Pausar notas";
+        polaroidIdx += 1;
+        mostrarSiguientePolaroid();
+      });
+
+      btnTogglePolaroids.addEventListener("click", () => {
+        polaroidsPausadas = !polaroidsPausadas;
+        if (polaroidsPausadas) {
+          clearTimeout(polaroidTimer);
+          polaroidCard.classList.remove("mostrar");
+          polaroidCard.classList.add("salir");
+          btnTogglePolaroids.textContent = "Ver notas";
+        } else {
+          btnTogglePolaroids.textContent = "Pausar notas";
+          mostrarSiguientePolaroid();
+        }
+      });
+
+      // ==================== CONTADOR ====================
+      const contadorEl = document.getElementById("contador-barra");
+      function actualizarContador() {
+        const diff = Math.abs(Date.now() - FECHA_OBJETIVO.getTime());
+        const s = Math.floor(diff / 1000);
+        const d = Math.floor(s / 86400);
+        const h = Math.floor((s % 86400) / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const seg = s % 60;
+        const p = (n) => String(n).padStart(2, "0");
+        contadorEl.textContent = `Tiempo: ${d}d · ${p(h)}h · ${p(m)}m · ${p(seg)}s · Rojo → Morado`;
+      }
+      actualizarContador();
+      setInterval(actualizarContador, 1000);
+
+      // ==================== GALAXIA 3D + PERSONAJES EN ÓRBITA ====================
+      const canvas = document.getElementById("canvas-galaxia");
+      const ctx = canvas.getContext("2d");
+
+      let W = 0, H = 0, DPR = 1;
+      function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * DPR);
+        canvas.height = Math.floor(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const stars = Array.from({ length: 160 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.6 + Math.random() * 1.5,
+        a: 0.25 + Math.random() * 0.75,
+        tw: 0.01 + Math.random() * 0.03
+      }));
+
+      const galaxiaPts = [];
+      const brazos = 4;
+      const totalPts = 900;
+      for (let i = 0; i < totalPts; i++) {
+        const brazo = i % brazos;
+        const t = Math.pow(Math.random(), 0.72);
+        const radio = 26 + t * 270;
+        const angBase = (brazo * Math.PI * 2) / brazos + t * 5.2;
+        const spread = (Math.random() - 0.5) * (0.42 + t * 0.45);
+        galaxiaPts.push({
+          radio,
+          angBase,
+          spread,
+          r: 0.9 + Math.random() * 2.1,
+          t,
+          speed: 0.0022 + (1 - t) * 0.0025
+        });
+      }
+
+      const corazonPts = Array.from({ length: 240 }, () => {
+        const u = Math.random() * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(u), 3);
+        const hy = -(13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u));
+        const z = (Math.random() - 0.5) * 18;
+        const jitter = 0.86 + Math.random() * 0.22;
+        return { x: hx * jitter, y: hy * jitter, z, r: 1.3 + Math.random() * 1.8 };
+      });
+
+      const etiquetas = PALABRAS_ORBITA.map((txt, idx) => {
+        const el = document.createElement("div");
+        el.className = "etiqueta-flotante";
+        el.textContent = txt;
+        capaOrbital.appendChild(el);
+        return {
+          el,
+          ang: (idx / PALABRAS_ORBITA.length) * Math.PI * 2,
+          radio: 165 + (idx % 2) * 70,
+          yOff: (idx % 3 - 1) * 24
+        };
+      });
+
+      // Pucca, Garu y Kuromi rotando en órbita 3D alrededor de la galaxia
+      const CONFIG_PERSONAJES = [
+        { href: "#art-pucca", ang: 0, radio: 225, yOff: -12, speed: 1.0 },
+        { href: "#art-garu", ang: (Math.PI * 2) / 3, radio: 225, yOff: 8, speed: 1.0 },
+        { href: "#art-kuromi", ang: (Math.PI * 4) / 3, radio: 225, yOff: -4, speed: 1.0 }
+      ];
+
+      const personajesOrbita = CONFIG_PERSONAJES.map((cfg) => {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 200 165");
+        svg.classList.add("personaje-orbita");
+        const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+        use.setAttribute("href", cfg.href);
+        svg.appendChild(use);
+        capaOrbital.appendChild(svg);
+        return { el: svg, ...cfg };
+      });
+
+      let rotY = 0;
+      let tiltX = 0.52;
+      let velRot = 0.0045;
+      let pulsoExpansion = 0;
+      let pointerDown = false;
+      let lastX = 0, lastY = 0;
+
+      canvas.addEventListener("pointerdown", (e) => {
+        pointerDown = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!pointerDown) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        rotY += dx * 0.008;
+        tiltX = Math.max(0.18, Math.min(1.15, tiltX + dy * 0.005));
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+      window.addEventListener("pointerup", () => { pointerDown = false; });
+
+      document.getElementById("btn-pulso-galaxia").addEventListener("click", () => {
+        pulsoExpansion = 1.45;
+      });
+
+      let time = 0;
+      function render() {
+        time += 0.016;
+        if (!pointerDown) rotY += velRot;
+        pulsoExpansion *= 0.94;
+
+        ctx.clearRect(0, 0, W, H);
+
+        for (const s of stars) {
+          s.a += Math.sin(time * 2 + s.x * 30) * s.tw * 0.1;
+          ctx.fillStyle = `rgba(255,255,255,${Math.max(0.15, Math.min(0.95, s.a))})`;
+          ctx.beginPath();
+          ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const cx = W * 0.5;
+        const cy = H * 0.5;
+        const escala = Math.min(W, H) / 620;
+        const cosT = Math.cos(tiltX);
+        const sinT = Math.sin(tiltX);
+
+        for (const p of galaxiaPts) {
+          const ang = p.angBase + rotY * (0.7 + p.speed * 180) + p.spread;
+          const rad = p.radio * escala * (1 + pulsoExpansion * 0.12 * p.t);
+          const x3 = Math.cos(ang) * rad;
+          const z3 = Math.sin(ang) * rad;
+          const yRot = z3 * sinT;
+          const zRot = z3 * cosT;
+          const persp = 560 / (560 + zRot);
+          const sx = cx + x3 * persp;
+          const sy = cy + yRot * persp;
+
+          const r = Math.round(255 - p.t * 87);
+          const g = Math.round(46 + p.t * 39);
+          const b = Math.round(99 + p.t * 148);
+          const alpha = Math.max(0.12, Math.min(0.88, (1 - p.t * 0.55) * persp));
+
+          ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, p.r * persp, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const latido = 1 + Math.sin(time * 3.4) * 0.08 + pulsoExpansion * 0.18;
+        const rotH = Math.sin(time * 0.7) * 0.35;
+        const cosH = Math.cos(rotH);
+        const sinH = Math.sin(rotH);
+
+        for (const c of corazonPts) {
+          const rx = (c.x * cosH - c.z * sinH) * latido * escala * 4.4;
+          const rz = (c.x * sinH + c.z * cosH) * latido * escala * 4.4;
+          const ry = c.y * latido * escala * 4.4;
+          const persp = 420 / (420 + rz);
+          const sx = cx + rx * persp;
+          const sy = cy - 14 * escala + ry * persp;
+
+          ctx.fillStyle = `rgba(255, 133, 185, ${Math.min(1, 0.55 + persp * 0.45)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, c.r * persp, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (galaxiaActiva) {
+          for (const item of etiquetas) {
+            const a = item.ang + rotY * 0.85;
+            const rad = item.radio * escala;
+            const x3 = Math.cos(a) * rad;
+            const z3 = Math.sin(a) * rad;
+            const yRot = z3 * sinT + item.yOff * escala;
+            const zRot = z3 * cosT;
+            const persp = 560 / (560 + zRot);
+            const sx = cx + x3 * persp;
+            const sy = cy + yRot * persp;
+
+            item.el.style.left = `${sx}px`;
+            item.el.style.top = `${sy}px`;
+            item.el.style.fontSize = `${Math.max(10, Math.min(15, 12.5 * persp))}px`;
+            item.el.style.opacity = String(Math.max(0.2, Math.min(0.92, persp * 0.88)));
+            item.el.style.zIndex = zRot > 0 ? "7" : "3";
+          }
+
+          for (const p of personajesOrbita) {
+            const a = p.ang + rotY * p.speed;
+            const rad = p.radio * escala;
+            const x3 = Math.cos(a) * rad;
+            const z3 = Math.sin(a) * rad;
+            const yRot = z3 * sinT + p.yOff * escala;
+            const zRot = z3 * cosT;
+            const persp = 560 / (560 + zRot);
+            const sx = cx + x3 * persp;
+            const sy = cy + yRot * persp;
+            const flotar = Math.sin(time * 2.5 + p.ang) * 6;
+
+            p.el.style.left = `${sx}px`;
+            p.el.style.top = `${sy + flotar}px`;
+            p.el.style.transform = `translate(-50%, -50%) scale(${Math.max(0.55, Math.min(1.22, persp))})`;
+            p.el.style.opacity = String(Math.max(0.32, Math.min(0.98, persp * 0.95)));
+            p.el.style.zIndex = zRot > 0 ? "8" : "2";
+          }
+        }
+
+        requestAnimationFrame(render);
+      }
+      render();
+    })();
+  </script>
 </body>
 </html>
